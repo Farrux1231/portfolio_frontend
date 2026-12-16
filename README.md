@@ -1,6 +1,6 @@
 # Portfolio Frontend
 
-Dark mode dasturchi portfoliosi: **React 19 + TypeScript + Vite + Tailwind CSS v4**. Ma'lumotlar [portfolio-backend](../portfolio-backend) REST API'sidan olinadi (profil, loyihalar, ko'nikmalar, tajriba, aloqa). Interfeys ikki tilda (UZ/EN).
+Dark mode dasturchi portfoliosi: **React 19 + TypeScript + Vite + Tailwind CSS v4**. Ma'lumotlar [portfolio-backend](https://github.com/Farrux1231/Portfolio_backend) REST API'sidan olinadi (profil, loyihalar, ko'nikmalar, tajriba, aloqa). Interfeys ikki tilda (UZ/EN).
 
 ## Tezkor boshlash
 
@@ -43,9 +43,10 @@ Statik sayt, server kerak emas. Loyiha havolalari `?project=slug` ko'rinishida, 
 ### Deploydan keyin
 
 1. **CORS:** backend hozir `cors()` bilan hammaga ochiq. Cheklasangiz, sayt domenini ruxsat ro'yxatiga qo'shing.
-2. **Havola kartasi (Open Graph):** `index.html` dagi `og:title`, `og:description`, `og:image` qo'lda yozilgan, chunki ijtimoiy tarmoq botlari JavaScript ishga tushirmaydi. Ism yoki rasm o'zgarsa, ularni yangilang. Yaxshisi 1200×630 JPG/PNG ni `public/og.jpg` ga qo'yib, `og:image` ni to'liq URL (`https://<domen>/og.jpg`) qiling va `og:url` qo'shing.
-3. **Yuklanish tartibi:** avval faqat profil (birinchi ekran) olinadi, qolgan bo'limlar keyin parallel keladi va qaysi biri birinchi kelsa, o'sha chiqadi. Javoblar `localStorage` da saqlanadi (`cache:v1:*`): qayta kirganda sayt darrov chiqadi va fonda yangilanadi.
-4. **Render sovuq start:** bepul tarifda backend uxlab qoladi, birinchi so'rov 30–60 soniya oladi. Shu vaqt davomida sayt yuklanish ekranini ko'rsatadi, ma'lumot kelgach u yumshoq yo'qoladi.
+2. **Havola kartasi (Open Graph):** `index.html` dagi `og:title`, `og:description`, `og:image`, `og:url` qo'lda yozilgan, chunki ijtimoiy tarmoq botlari JavaScript ishga tushirmaydi. Ism, rasm yoki domen o'zgarsa, ularni yangilang. Yaxshisi 1200×630 JPG/PNG ni `public/og.jpg` ga qo'yib, `og:image` ni `https://<domen>/og.jpg` qiling.
+3. **Yuklanish tartibi:** barcha so'rovlar parallel ketadi. Qaysi ma'lumot birinchi kelsa, o'sha o'z joyida chiqadi, kelmaganlari o'rnida skelet (yaltirab turuvchi shakl) turadi. Javoblar `localStorage` da saqlanadi (`cache:v1:*`): qayta kirganda sayt darrov chiqadi va fonda yangilanadi.
+4. **Yuklanish ekrani:** `public/loading_animation.mp4` birinchi ma'lumot kelguncha bir marta ijro etiladi (tugasa oxirgi kadrda turadi), ma'lumot kelgach kichrayib yo'qoladi.
+5. **Render:** bepul tarifda backend 15 daqiqa so'rovsiz qolsa uxlab qoladi (birinchi so'rov 30–60 soniya oladi). Backend'dagi `keepalive` xizmati buni oldini oladi (`PUBLIC_URL` sozlangan bo'lsa).
 
 ## Tuzilma
 
